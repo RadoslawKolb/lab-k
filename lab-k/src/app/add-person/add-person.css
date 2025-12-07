@@ -1,0 +1,191 @@
+form {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+form > div:first-child::before {
+  content: 'Personal Information';
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #3498db;
+}
+
+
+.form-row {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.form-row label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+}
+
+.form-row label::after {
+  content: '*';
+  color: #e74c3c;
+  margin-left: 4px;
+  display: none; /* Ukryte domyślnie */
+}
+
+/* Pola input */
+.form-row input {
+  padding: 0.75rem 1rem;
+  border: 2px solid #dfe6e9;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: #f8f9fa;
+}
+
+.form-row input:focus {
+  outline: none;
+  border-color: #3498db;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.form-row input:hover {
+  border-color: #b2bec3;
+}
+
+/* Specjalne style dla number input */
+input[type="number"] {
+  width: 120px;
+}
+
+/* Sekcja adresu */
+.address {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed #bdc3c7;
+  position: relative;
+}
+
+.address::before {
+  content: 'Address Details';
+  position: absolute;
+  top: -0.9rem;
+  left: 0;
+  background: white;
+  padding: 0 1rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+/* Przycisk Save */
+button[type="button"] {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+button[type="button"]:hover {
+  background: linear-gradient(135deg, #2980b9, #1c6ea4);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(52, 152, 219, 0.3);
+}
+
+button[type="button"]:active {
+  transform: translateY(0);
+}
+
+button[type="button"]:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Walidacja - opcjonalne */
+.form-row input.ng-invalid.ng-touched {
+  border-color: #e74c3c;
+  background-color: #ffeaea;
+}
+
+.form-row input.ng-valid.ng-touched {
+  border-color: #2ecc71;
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+  form {
+    margin: 1rem auto;
+    padding: 1.5rem;
+  }
+
+  .form-row input {
+    padding: 0.65rem 0.9rem;
+  }
+
+  button[type="button"] {
+    padding: 0.85rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  form {
+    padding: 1rem;
+    margin: 0.5rem;
+  }
+
+  .address::before {
+    font-size: 1.2rem;
+  }
+
+  form > div:first-child::before {
+    font-size: 1.2rem;
+  }
+}
+
+/* Animacje */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-row {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.form-row:nth-child(1) { animation-delay: 0.1s; }
+.form-row:nth-child(2) { animation-delay: 0.2s; }
+.form-row:nth-child(3) { animation-delay: 0.3s; }
+.address .form-row:nth-child(1) { animation-delay: 0.4s; }
+.address .form-row:nth-child(2) { animation-delay: 0.5s; }
+.address .form-row:nth-child(3) { animation-delay: 0.6s; }

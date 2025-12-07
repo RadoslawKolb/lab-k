@@ -1,0 +1,172 @@
+/* person-details.component.css */
+
+/* Reset i podstawy */
+.details-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* Przycisk powrotu */
+.details-container > div:first-child {
+  margin-bottom: 2rem;
+}
+
+.details-container a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #f0f2f5;
+  color: #2c3e50;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.details-container a:hover {
+  background-color: #e4e7ec;
+  border-color: #3498db;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Kontener osoby */
+.person {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eaeaea;
+}
+
+/* Nagłówek */
+.person h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+  font-size: 2rem;
+  border-bottom: 3px solid #3498db;
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+/* Listy definicji */
+.person dl {
+  margin: 1.5rem 0;
+  padding: 0;
+}
+
+/* Domyślny styl dla wszystkich list definicji */
+.person dl dt {
+  font-weight: 700;
+  color: #2c3e50;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.person dl dd {
+  margin-left: 0;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border-left: 4px solid #3498db;
+  font-size: 1.1rem;
+}
+
+/* Specjalny styl dla sekcji adresu */
+.person .address {
+  background-color: #f8fafc;
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px dashed #bdc3c7;
+  margin-top: 2rem;
+}
+
+.person .address dt {
+  color: #2980b9;
+}
+
+.person .address dd {
+  background-color: white;
+  border-left-color: #2980b9;
+}
+
+/* Sekcja informacji podstawowych */
+.person .info dd {
+  font-weight: 500;
+}
+
+/* Alert - osoba nie znaleziona */
+.alert {
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  color: #856404;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  animation: pulse 2s infinite;
+}
+
+/* Animacja dla alertu */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 193, 7, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+  }
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+  .details-container {
+    margin: 1rem auto;
+  }
+
+  .person {
+    padding: 1.5rem;
+  }
+
+  .person h2 {
+    font-size: 1.5rem;
+  }
+
+  .person dl dd {
+    font-size: 1rem;
+  }
+
+  .details-container a {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Dla bardzo małych ekranów */
+@media (max-width: 480px) {
+  .person {
+    padding: 1rem;
+  }
+
+  .person h2 {
+    font-size: 1.3rem;
+  }
+
+  .person .address {
+    padding: 1rem;
+  }
+}

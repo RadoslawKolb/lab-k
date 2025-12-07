@@ -1,0 +1,17 @@
+
+<ul>
+  @for (person of people; track i; let i = $index) {
+    <li class="person-item">
+      <a [routerLink]="['/details', i]" class="person-link">
+        {{ person.firstName }} {{ person.lastName }} ({{ i }})
+      </a>
+      <button type="button" class="delete-btn" (click)="delete(i)">
+        Delete
+      </button>
+    </li>
+  }
+</ul>
+
+<div class="actions">
+  <a [routerLink]="['/add']" class="add-btn">Add New Person</a>
+</div>
